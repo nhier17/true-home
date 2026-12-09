@@ -323,10 +323,6 @@ const PropertyDetails = () => {
 
                     <div className="flex items-center gap-2">
                         <Badge variant="secondary">
-                            {property.code}
-                        </Badge>
-
-                        <Badge variant="secondary">
                             {property.status}
                         </Badge>
                     </div>

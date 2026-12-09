@@ -1,6 +1,6 @@
 import {ListView} from "@/components/refine-ui/views/list-view.tsx";
 import { Breadcrumb } from "@/components/refine-ui/layout/breadcrumb";
-import {Search} from "lucide-react";
+import {Grid2X2, List, Search} from "lucide-react";
 import {Input} from "@/components/ui/input.tsx";
 
 import {DataTable} from "@/components/refine-ui/data-table/data-table.tsx";
@@ -11,11 +11,15 @@ import { ShowButton } from "@/components/refine-ui/buttons/show";
 import { ColumnDef } from "@tanstack/react-table";
 import {Tenant} from "@/types";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select.tsx";
+import TenantCard from "@/components/TenantCard.tsx";
+import {Button} from "@/components/ui/button.tsx";
 
+type ViewMode = "table" | "grid";
 
 const TenantsList = () => {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedGender, setSelectedGender] = useState<string>("all");
+    const [viewMode, setViewMode] = useState<ViewMode>("table");
 
     const tenantColumns = useMemo<ColumnDef<Tenant>[]>(
         () => [
@@ -143,7 +147,28 @@ const TenantsList = () => {
                             onChange={(event) => setSearchQuery(event.target.value)}
                         />
                     </div>
-                    <div className="flex gap-2 w-full sm:w-auto overflow-hidden">
+                    <div className="flex items-center border rounded-md p-1 gap-1">
+                        <Button
+                            type="button"
+                            variant={viewMode === "table" ? "secondary" : "ghost"}
+                            size="icon"
+                            onClick={() => setViewMode("table")}
+                            title="Table view"
+                        >
+                            <List className="h-4 w-4" />
+                        </Button>
+
+                        <Button
+                            type="button"
+                            variant={viewMode === "grid" ? "secondary" : "ghost"}
+                            size="icon"
+                            onClick={() => setViewMode("grid")}
+                            title="Grid view"
+                        >
+                            <Grid2X2 className="h-4 w-4" />
+                        </Button>
+                    </div>
+                    <div className="flex gap-2 w-full sm:w-auto">
                         <Select value={selectedGender} onValueChange={setSelectedGender}>
                             <SelectTrigger className="w-[130px]">
                                 <SelectValue placeholder="Gender" />
@@ -159,7 +184,26 @@ const TenantsList = () => {
                 </div>
             </div>
 
-            <DataTable table={tenantsTable} />
+            {viewMode === "table" ? (
+                <DataTable table={tenantsTable} />
+            ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {tenantsTable.reactTable
+                        .getRowModel()
+                        .rows.map((row) => (
+                            <TenantCard
+                                key={row.original.id}
+                                tenant={row.original}
+                            />
+                        ))}
+
+                    {tenantsTable.reactTable.getRowModel().rows.length === 0 && (
+                        <div className="col-span-full py-12 text-center text-muted-foreground">
+                            No tenant found.
+                        </div>
+                    )}
+                </div>
+            )}
         </ListView>
     )
 }

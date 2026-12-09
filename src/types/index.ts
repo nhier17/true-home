@@ -87,8 +87,6 @@ export type User = {
 
 };
 
-
-
 export type SignUpPayload = {
     email: string;
     name: string;
@@ -101,12 +99,18 @@ export type SignUpPayload = {
 //property
 export type Property = {
     id: string;
-    code: string;
     name: string;
+    imageUrl?: string;
+    imageCldPubId?: string;
     propertyType: string;
     address: string;
     county: string;
     status: string;
+    blockCount?: number;
+    floorCount?: number;
+    totalUnits?: number;
+    occupiedUnits?: number;
+    vacantUnits?: number;
 }
 
 export type Block = {
@@ -179,6 +183,15 @@ export type Tenant = {
     nationalId: string;
     nationalIdImg: string;
     imageCldPubId: string;
+    currentLease: {
+        id: string;
+        status: string;
+        propertyName: string;
+        unitNumber: string;
+        startDate: string;
+        endDate: string;
+        rentAmount: number;
+    } | null;
 }
 
 export type Lease = {

@@ -3,6 +3,8 @@ import { z } from "zod";
 //properties
 export const propertySchema = z.object({
     name: z.string().min(1, "Name is required"),
+    imageUrl: z.string().optional(),
+    imageCldPubId: z.string().optional(),
     propertyType: z.string().min(1, "Property type is required"),
     address: z.string().min(1, "Address is required"),
     county: z.string().optional(),

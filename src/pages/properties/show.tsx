@@ -367,12 +367,6 @@ const PropertyDetails = () => {
                 </CardContent>
             </Card>
 
-            <div className="flex flex-wrap items-center gap-3">
-                <AddFloorDialog propertyId={property.id} />
-                <AddUnitDialog propertyId={property.id} />
-                <AddBlockDialog propertyId={property.id} />
-            </div>
-
             <Card className="hover:shadow-md transition-shadow">
                 <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle>Units</CardTitle>

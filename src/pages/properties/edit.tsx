@@ -12,6 +12,7 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {propertySchema} from "@/lib/schema.ts";
 import {useParams} from "react-router";
 import * as z from "zod";
+import UploadWidget from "@/components/upload-widget.tsx";
 
 type PropertyFormValues = z.infer<typeof propertySchema>;
 
@@ -31,9 +32,11 @@ const PropertyEdit = () => {
     const {
         refineCore: {onFinish},
         handleSubmit,
-        formState: { isSubmitting },
+        formState: { isSubmitting, errors },
         control,
     } = form;
+
+    const imagePublicId = form.watch("imageCldPubId");
 
     const onSubmit = async (values: PropertyFormValues) => {
         try {
@@ -82,6 +85,50 @@ const PropertyEdit = () => {
                                         </FormItem>
                                     )}
                                 />
+
+                                <FormField
+                                    control={control}
+                                    name="imageUrl"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Property Image</FormLabel>
+                                            <FormControl>
+                                                <UploadWidget
+                                                    value={
+                                                        field.value
+                                                            ? {
+                                                                url: field.value,
+                                                                publicId: imagePublicId ?? "",
+                                                            }
+                                                            : null
+                                                    }
+                                                    onChange={(file) => {
+                                                        if (file) {
+                                                            field.onChange(file.url);
+                                                            form.setValue("imageCldPubId", file.publicId, {
+                                                                shouldValidate: true,
+                                                                shouldDirty: true,
+                                                            });
+                                                        } else {
+                                                            field.onChange("");
+                                                            form.setValue("imageCldPubId", "", {
+                                                                shouldValidate: true,
+                                                                shouldDirty: true,
+                                                            });
+                                                        }
+                                                    }}
+                                                />
+                                            </FormControl>
+                                            <FormMessage className="text-red-500" />
+                                            {errors.imageCldPubId && !errors.imageUrl && (
+                                                <p className="text-destructive text-sm">
+                                                    {errors.imageCldPubId.message?.toString()}
+                                                </p>
+                                            )}
+                                        </FormItem>
+                                    )}
+                                />
+
 
                                 <FormField
                                     control={control}
